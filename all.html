@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-Shop | All Products</title>
+
+<style>
+/* ================= ROOT ================= */
+:root{
+  --primary:#2874f0;
+  --secondary:#fb641b;
+  --bg:#f1f3f6;
+  --white:#ffffff;
+  --dark:#212121;
+  --gray:#878787;
+  --shadow:0 4px 12px rgba(0,0,0,.08);
+  --radius:6px;
+  --transition:all .3s ease;
+}
+
+/* ================= GLOBAL ================= */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI',Roboto,Arial,sans-serif;
+}
+body{
+  background:var(--bg);
+  color:var(--dark);
+}
+a{ text-decoration:none; color:inherit }
+
+/* ================= HEADER ================= */
+header{
+  position:sticky;
+  top:0;
+  z-index:1000;
+  background:var(--primary);
+  box-shadow:var(--shadow);
+}
+.header-container{
+  max-width:1300px;
+  margin:auto;
+  padding:12px 20px;
+  display:flex;
+  align-items:center;
+  gap:20px;
+}
+.logo{
+  font-size:26px;
+  font-weight:700;
+  color:white;
+}
+.search-box{flex:1}
+.search-box input{
+  width:100%;
+  padding:12px 14px;
+  border:none;
+  outline:none;
+  border-radius:4px;
+}
+.nav-actions{
+  display:flex;
+  gap:22px;
+  color:white;
+  font-weight:500;
+}
+.nav-actions div{cursor:pointer}
+
+/* ================= CATEGORY BAR ================= */
+.category-bar{
+  background:var(--white);
+  border-bottom:1px solid #ddd;
+}
+.category-container{
+  max-width:1300px;
+  margin:auto;
+  padding:12px 10px;
+  display:flex;
+  gap:35px;
+  justify-content:center;
+}
+.category-container span{
+  font-size:14px;
+  cursor:pointer;
+  transition:var(--transition);
+}
+.category-container span:hover{
+  color:var(--primary);
+}
+.category-container .active{
+  color:var(--primary);
+  font-weight:600;
+}
+
+/* ================= PAGE TITLE ================= */
+.page-title{
+  max-width:1300px;
+  margin:25px auto 10px;
+  padding:0 20px;
+}
+.page-title h2{
+  font-size:26px;
+}
+
+/* ================= FILTER BAR ================= */
+.filter-bar{
+  max-width:1300px;
+  margin:10px auto 25px;
+  padding:0 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.filter-bar span{
+  font-size:14px;
+  color:var(--gray);
+}
+.filter-bar select{
+  padding:8px 10px;
+  border:1px solid #ddd;
+  border-radius:4px;
+}
+
+/* ================= PRODUCT GRID ================= */
+.product-grid{
+  max-width:1300px;
+  margin:auto;
+  padding:0 20px 40px;
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
+  gap:22px;
+}
+.product-card{
+  background:var(--white);
+  padding:15px;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  transition:var(--transition);
+}
+.product-card:hover{
+  transform:translateY(-6px);
+}
+.product-card img{
+  width:100%;
+  height:200px;
+  object-fit:contain;
+  margin-bottom:10px;
+}
+.product-name{
+  font-size:15px;
+  font-weight:500;
+  margin-bottom:6px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.rating{
+  display:inline-block;
+  background:#388e3c;
+  color:white;
+  font-size:12px;
+  padding:2px 6px;
+  border-radius:3px;
+  margin-bottom:8px;
+}
+.price-row{
+  display:flex;
+  gap:8px;
+  align-items:center;
+  margin-bottom:10px;
+}
+.price{
+  font-weight:700;
+}
+.old-price{
+  text-decoration:line-through;
+  color:var(--gray);
+  font-size:14px;
+}
+.discount{
+  color:#388e3c;
+  font-size:13px;
+  font-weight:600;
+}
+.add-btn{
+  width:100%;
+  padding:10px;
+  border:none;
+  background:var(--secondary);
+  color:white;
+  font-weight:600;
+  border-radius:4px;
+  cursor:pointer;
+  transition:var(--transition);
+}
+.add-btn:hover{
+  background:#e95a10;
+}
+
+/* ================= FOOTER ================= */
+footer{
+  background:#172337;
+  color:#ccc;
+}
+.footer-container{
+  max-width:1300px;
+  margin:auto;
+  padding:40px 20px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:30px;
+}
+footer h4{
+  color:white;
+  margin-bottom:15px;
+}
+footer p{
+  font-size:14px;
+  line-height:1.6;
+}
+.footer-bottom{
+  text-align:center;
+  padding:14px;
+  background:#0f1a2c;
+  font-size:14px;
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:768px){
+  .category-container{
+    justify-content:flex-start;
+    overflow-x:auto;
+  }
+  .filter-bar{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:10px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+<header>
+  <div class="header-container">
+    <div class="logo">E-Shop</div>
+    <div class="search-box">
+      <input type="text" placeholder="Search for products, brands and more">
+    </div>
+    <div class="nav-actions">
+      <div>Home</div>
+      <div>Categories</div>
+      <div>Login</div>
+      <div>🛒</div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= CATEGORY BAR ================= -->
+<nav class="category-bar">
+  <div class="category-container">
+    <span class="active">All</span>
+    <span>Mobiles</span>
+    <span>Electronics</span>
+    <span>Fashion</span>
+    <span>Beauty</span>
+  </div>
+</nav>
+
+<!-- ================= PAGE TITLE ================= -->
+<div class="page-title">
+  <h2>All Products</h2>
+</div>
+
+<!-- ================= FILTER BAR ================= -->
+<div class="filter-bar">
+  <span>Showing all available products</span>
+  <select>
+    <option>Sort by: Relevance</option>
+    <option>Price: Low to High</option>
+    <option>Price: High to Low</option>
+  </select>
+</div>
+
+<!-- ================= ALL PRODUCTS ================= -->
+<div class="product-grid">
+
+  <div class="product-card">
+    <img src="images/airpods1.png">
+    <div class="product-name">Apple AirPods Pro</div>
+    <div class="rating">★ 4.8</div>
+    <div class="price-row">
+      <div class="price">$249</div>
+      <div class="old-price">$329</div>
+      <div class="discount">24% off</div>
+    </div>
+    <button class="add-btn">Add to Cart</button>
+  </div>
+
+  <div class="product-card">
+    <img src="images/vivo_y29.png">
+    <div class="product-name">Vivo Y29 5G</div>
+    <div class="rating">★ 4.4</div>
+    <div class="price-row">
+      <div class="price">$199</div>
+      <div class="old-price">$249</div>
+      <div class="discount">20% off</div>
+    </div>
+    <button class="add-btn">Add to Cart</button>
+  </div>
+
+  <div class="product-card">
+    <img src="images/oneplus.png">
+    <div class="product-name">OnePlus Flagship Phone</div>
+    <div class="rating">★ 4.6</div>
+    <div class="price-row">
+      <div class="price">$699</div>
+      <div class="old-price">$799</div>
+      <div class="discount">12% off</div>
+    </div>
+    <button class="add-btn">Add to Cart</button>
+  </div>
+
+  <div class="product-card">
+    <img src="images/iphone15.png">
+    <div class="product-name">iPhone 15</div>
+    <div class="rating">★ 4.9</div>
+    <div class="price-row">
+      <div class="price">$999</div>
+      <div class="old-price">$1099</div>
+      <div class="discount">9% off</div>
+    </div>
+    <button class="add-btn">Add to Cart</button>
+  </div>
+
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="footer-container">
+    <div>
+      <h4>About</h4>
+      <p>E-Shop is a premium online shopping platform offering quality products at the best prices.</p>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <p>Email: support@eshop.com<br>Phone: +91 98765 43210</p>
+    </div>
+    <div>
+      <h4>Follow Us</h4>
+      <p>Facebook | Instagram | Twitter</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 E-Shop. All Rights Reserved.
+  </div>
+</footer>
+
+</body>
+</html>

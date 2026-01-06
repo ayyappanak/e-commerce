@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-Shop | Electronics</title>
+
+<style>
+:root{
+  --primary:#2874f0;
+  --secondary:#fb641b;
+  --bg:#f1f3f6;
+  --white:#ffffff;
+  --dark:#212121;
+  --gray:#878787;
+  --shadow:0 4px 12px rgba(0,0,0,.08);
+  --radius:6px;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI,Arial}
+body{background:var(--bg);color:var(--dark)}
+
+/* HEADER */
+header{
+  background:var(--primary);
+  position:sticky;
+  top:0;
+  z-index:1000;
+}
+.header{
+  max-width:1300px;
+  margin:auto;
+  padding:12px 20px;
+  display:flex;
+  gap:20px;
+  align-items:center;
+}
+.logo{color:white;font-size:26px;font-weight:700}
+.search{flex:1}
+.search input{
+  width:100%;
+  padding:10px;
+  border:none;
+  border-radius:4px;
+}
+.nav{color:white;display:flex;gap:20px}
+
+/* CATEGORY */
+.category{
+  background:white;
+  border-bottom:1px solid #ddd;
+}
+.category div{
+  max-width:1300px;
+  margin:auto;
+  padding:12px;
+  display:flex;
+  gap:30px;
+  justify-content:center;
+}
+.category a{text-decoration:none;color:#212121;font-weight:500}
+.category a.active{color:var(--primary)}
+
+/* TITLE */
+.title{
+  max-width:1300px;
+  margin:25px auto 10px;
+  padding:0 20px;
+}
+.title h2{font-size:26px}
+
+/* GRID */
+.grid{
+  max-width:1300px;
+  margin:auto;
+  padding:20px;
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
+  gap:20px;
+}
+.card{
+  background:white;
+  padding:15px;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  transition:.3s;
+}
+.card:hover{transform:translateY(-6px)}
+.card img{
+  width:100%;
+  height:200px;
+  object-fit:contain;
+}
+.name{
+  font-size:15px;
+  margin:8px 0;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.rating{
+  background:#388e3c;
+  color:white;
+  font-size:12px;
+  padding:2px 6px;
+  border-radius:3px;
+  display:inline-block;
+}
+.price-row{
+  display:flex;
+  gap:8px;
+  margin:8px 0;
+}
+.price{font-weight:bold}
+.old{color:var(--gray);text-decoration:line-through}
+.btn{
+  width:100%;
+  padding:10px;
+  border:none;
+  background:var(--secondary);
+  color:white;
+  font-weight:600;
+  border-radius:4px;
+}
+
+/* FOOTER */
+footer{
+  background:#172337;
+  color:#ccc;
+  margin-top:40px;
+}
+.footer{
+  max-width:1300px;
+  margin:auto;
+  padding:30px;
+  text-align:center;
+  font-size:14px;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .category div{overflow-x:auto;justify-content:flex-start}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header">
+    <div class="logo">E-Shop</div>
+    <div class="search">
+      <input type="text" placeholder="Search electronics...">
+    </div>
+    <div class="nav">
+      <div>Home</div>
+      <div>Login</div>
+      <div>🛒</div>
+    </div>
+  </div>
+</header>
+
+<nav class="category">
+  <div>
+    <a href="all.html">All</a>
+    <a href="mobile.html">Mobiles</a>
+    <a href="electronics.html" class="active">Electronics</a>
+    <a href="#">Fashion</a>
+    <a href="#">Beauty</a>
+  </div>
+</nav>
+
+<div class="title">
+  <h2>Electronics</h2>
+</div>
+
+<div class="grid">
+
+<!-- 15 ELECTRONICS PRODUCTS -->
+
+<div class="card">
+  <img src="images/airpods1.png">
+  <div class="name">Apple AirPods Pro</div>
+  <div class="rating">★ 4.8</div>
+  <div class="price-row">
+    <div class="price">$249</div>
+    <div class="old">$329</div>
+  </div>
+  <button class="btn">Add to Cart</button>
+</div>
+
+<div class="card">
+  <img src="images/airpods_case.png">
+  <div class="name">AirPods Pro Silicone Case</div>
+  <div class="rating">★ 4.5</div>
+  <div class="price-row">
+    <div class="price">$29</div>
+    <div class="old">$49</div>
+  </div>
+  <button class="btn">Add to Cart</button>
+</div>
+
+<div class="card">
+  <img src="images/android_phone.png">
+  <div class="name">Bluetooth Wireless Headphones</div>
+  <div class="rating">★ 4.6</div>
+  <div class="price-row">
+    <div class="price">$79</div>
+    <div class="old">$129</div>
+  </div>
+  <button class="btn">Add to Cart</button>
+</div>
+
+<div class="card">
+  <img src="images/android_phone.png">
+  <div class="name">Smart Watch AMOLED</div>
+  <div class="rating">★ 4.4</div>
+  <div class="price-row">
+    <div class="price">$149</div>
+    <div class="old">$199</div>
+  </div>
+  <button class="btn">Add to Cart</button>
+</div>
+
+<div class="card">
+  <img src="images/android_phone.png">
+  <div class="name">Portable Bluetooth Speaker</div>
+  <div class="rating">★ 4.5</div>
+  <div class="price-row">
+    <div class="price">$59</div>
+    <div class="old">$89</div>
+  </div>
+  <button class="btn">Add to Cart</button>
+</div>
+
+<div class="card">
+  <img src="images/android_phone.png">
+  <div class="name">Smart LED TV 43 Inch</div>
+  <div class="rating">★ 4.6</div>
+  <div class="price-row">
+    <div class="price">$499</div>
+    <div class="old">$599</div>
+  </div>
+  <button class="btn">Add to Cart</button>
+</div>
+
+<div class="card">
+  <img src="images/android_phone.png">
+  <div class="name">Wireless Keyboard & Mouse</div>
+  <div class="rating">★ 4.3</div>
+  <div class="price-row">
+    <div class="price">$39</div>
+    <div class="old">$59</div>
+  </div>
+  <button class="btn">Add to Cart</button>
+</div>
+
+<div class="card">
+  <img src="images/android_phone.png">
+  <div class="name">Gaming Headset RGB</div>
+  <div class="rating">★ 4.4</div>
+  <div class="price-row">
+    <div class="price">$69</div>
+    <div class="old">$99</div>
+  </div>
+  <button class="btn">Add to Cart</button>
+</div>
+
+<div class="card">
+  <img src="images/android_phone.png">
+  <div class="name">Power Bank 20000mAh</div>
+  <div class="rating">★ 4.5</div>
+  <div class="price-row">
+    <div class="price">$49</div>
+    <div class="old">$79</div>
+  </div>
+  <button class="btn">Add to Cart</button>
+</div>
+
+<div class="card">
+  <img src="images/android_phone.png">
+  <div class="name">Laptop Cooling Pad</div>
+  <div class="rating">★ 4.2</div>
+  <div class="price-row">
+    <div class="price">$29</div>
+    <div class="old">$49</div>
+  </div>
+  <button class="btn">Add to Cart</button>
+</div>
+
+<div class="card">
+  <img src="images/android_phone.png">
+  <div class="name">Smart Home WiFi Camera</div>
+  <div class="rating">★ 4.4</div>
+  <div class="price-row">
+    <div class="price">$89</div>
+    <div class="old">$129</div>
+  </div>
+  <button class="btn">Add to Cart</button>
+</div>
+
+<div class="card">
+  <img src="images/android_phone.png">
+  <div class="name">Wireless Charging Pad</div>
+  <div class="rating">★ 4.3</div>
+  <div class="price-row">
+    <div class="price">$35</div>
+    <div class="old">$55</div>
+  </div>
+  <button class="btn">Add to Cart</button>
+</div>
+
+<div class="card">
+  <img src="images/android_phone.png">
+  <div class="name">USB-C Fast Charger</div>
+  <div class="rating">★ 4.6</div>
+  <div class="price-row">
+    <div class="price">$25</div>
+    <div class="old">$39</div>
+  </div>
+  <button class="btn">Add to Cart</button>
+</div>
+
+<div class="card">
+  <img src="images/android_phone.png">
+  <div class="name">External Hard Disk 1TB</div>
+  <div class="rating">★ 4.7</div>
+  <div class="price-row">
+    <div class="price">$79</div>
+    <div class="old">$109</div>
+  </div>
+  <button class="btn">Add to Cart</button>
+</div>
+
+<div class="card">
+  <img src="images/android_phone.png">
+  <div class="name">Smart Plug WiFi</div>
+  <div class="rating">★ 4.1</div>
+  <div class="price-row">
+    <div class="price">$19</div>
+    <div class="old">$29</div>
+  </div>
+  <button class="btn">Add to Cart</button>
+</div>
+
+</div>
+
+<footer>
+  <div class="footer">
+    © 2026 E-Shop | Electronics Collection
+  </div>
+</footer>
+
+</body>
+</html>
